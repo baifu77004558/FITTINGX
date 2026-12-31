@@ -1,385 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FITTINGX | Precision Plumbing & Industrial Fittings</title>
-  <style>
-    :root {
-      --primary: #0f172a;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text: #334155;
-      --text-light: #64748b;
-      --border: #e2e8f0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text);
-      background-color: var(--bg);
-      line-height: 1.6;
-    }
-
-    /* Navigation */
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    nav a {
-      margin-left: 24px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: var(--accent);
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
-      padding: 96px 24px;
-      text-align: center;
-    }
-
-    .hero-inner {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .hero h1 {
-      font-size: 2.6rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 20px;
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: #cbd5e1;
-      margin-bottom: 32px;
-    }
-
-    .btn {
-      display: inline-block;
-      background-color: var(--accent);
-      color: #ffffff;
-      padding: 12px 28px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: background-color 0.2s;
-    }
-
-    .btn:hover {
-      background-color: var(--accent-hover);
-    }
-
-    /* Sections */
-    section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 72px 24px;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 2rem;
-      color: var(--primary);
-      margin-bottom: 12px;
-    }
-
-    .section-subtitle {
-      text-align: center;
-      color: var(--text-light);
-      max-width: 640px;
-      margin: 0 auto 48px;
-    }
-
-    /* About */
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 24px;
-    }
-
-    .about-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 28px;
-    }
-
-    .about-card h3 {
-      color: var(--primary);
-      margin-bottom: 10px;
-      font-size: 1.15rem;
-    }
-
-    /* Products */
-    .products-bg {
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 24px;
-    }
-
-    .product-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 28px 24px;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .product-card h3 {
-      color: var(--primary);
-      font-size: 1.2rem;
-      margin-bottom: 10px;
-    }
-
-    .product-card ul {
-      list-style: none;
-      margin-top: 14px;
-      font-size: 0.92rem;
-      color: var(--text-light);
-    }
-
-    .product-card li {
-      padding: 4px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    .product-card li:last-child {
-      border-bottom: none;
-    }
-
-    /* Contact */
-    .contact-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 40px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 32px;
-      text-align: left;
-    }
-
-    .contact-item h4 {
-      color: var(--primary);
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-
-    .contact-item p,
-    .contact-item a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 1rem;
-    }
-
-    .contact-item a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    /* Footer */
-    footer {
-      background: var(--primary);
-      color: #94a3b8;
-      text-align: center;
-      padding: 28px 24px;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 640px) {
-      .hero h1 {
-        font-size: 2rem;
-      }
-      nav {
-        display: none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FITTINGX | HK BAIFU TRADING LIMITED — Plumbing Fittings Catalog</title>
+<meta name="description" content="FITTINGX plumbing fittings catalog by HK BAIFU TRADING LIMITED — 511 products across 10 categories.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-
-  <!-- Header -->
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">FITTING<span>X</span></a>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#products">Products</a>
-        <a href="#contact">Contact</a>
-      </nav>
+<header class="site-header"><div class="container header-inner">
+  <a class="brand" href="index.html"><img src="assets/img/logo.png" alt="FITTINGX"></a>
+  <nav class="nav"><a href="index.html" class="active" data-en="Home" data-zh="首页">Home</a><a href="categories.html" data-en="Categories" data-zh="产品分类">Categories</a><a href="catalog.html" data-en="All Products" data-zh="全部产品">All Products</a><a href="about.html" data-en="About" data-zh="关于我们">About</a></nav>
+  <div class="header-actions">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="active">EN</button>
+      <button type="button" data-lang="zh">中文</button>
     </div>
-  </header>
-
-  <!-- Hero Section -->
-  <div class="hero">
-    <div class="hero-inner">
-      <h1>Precision Plumbing &amp; Industrial Pipe Fittings</h1>
-      <p>Reliable wholesale solutions in copper, brass, HVAC components, and fire protection hardware engineered for commercial and residential applications.</p>
-      <a href="#contact" class="btn">Request a Quote</a>
+    <a class="btn-search" href="catalog.html#q" title="Search" aria-label="Search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Menu">☰</button>
+  </div>
+</div></header>
+<main>
+<section class="hero"><div class="container hero-inner">
+  <div>
+    <div class="eyebrow" data-en="FITTINGX · HK BAIFU TRADING LIMITED" data-zh="FITTINGX · 香港百福贸易有限公司">FITTINGX · HK BAIFU TRADING LIMITED</div>
+    <h1 data-en-html="Where Every<br><span class=&quot;accent&quot;>Connection</span> Counts" data-zh-html="每一次<br><span class=&quot;accent&quot;>连接</span>，都算数">Where Every<br><span class="accent">Connection</span> Counts</h1>
+    <p class="lead" data-en="HK BAIFU TRADING LIMITED specializes in sourcing and exporting plumbing pipes, fittings, valves and drainage hardware for the U.S. market. Our FITTINGX catalog covers 10 main categories, 22 subcategories and 511 products in 11 inch-based sizes from 1/4&quot; to 4&quot;, with Item #, Normal Size, Bag and Master pack information. Sourcing spans Mainland China, Taiwan, China, Vietnam, Thailand and India." data-zh="香港百福贸易有限公司主营水暖管道、管件、阀门及排水配件类五金产品的采购与出口，面向美国市场。FITTINGX 产品目录涵盖 10 大类、22 个细分类、511 个型号，规格覆盖 1/4&quot; 至 4&quot;（11 种英制管径），每个型号配有 Item # / Normal Size / Bag / Master 目录参数。货源组织覆盖中国大陆、中国台湾、越南、泰国、印度等地。">HK BAIFU TRADING LIMITED specializes in sourcing and exporting plumbing pipes, fittings, valves and drainage hardware for the U.S. market. Our FITTINGX catalog covers 10 main categories, 22 subcategories and 511 products in 11 inch-based sizes from 1/4" to 4", with Item #, Normal Size, Bag and Master pack information. Sourcing spans Mainland China, Taiwan, China, Vietnam, Thailand and India.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="catalog.html" data-en="Explore 511 Products" data-zh="浏览 511 个产品">Explore 511 Products</a>
+      <a class="btn btn-ghost" href="categories.html" data-en="View Categories" data-zh="查看产品分类">View Categories</a>
     </div>
   </div>
-
-  <!-- About Section -->
-  <section id="about">
-    <h2 class="section-title">About FITTINGX</h2>
-    <p class="section-subtitle">Connecting dependable manufacturing with streamlined distribution across North America.</p>
-    <div class="about-grid">
-      <div class="about-card">
-        <h3>Quality Standards</h3>
-        <p>Every fitting is sourced from vetted manufacturing partners and inspected for dimensional accuracy, pressure integrity, and corrosion resistance.</p>
-      </div>
-      <div class="about-card">
-        <h3>Wholesale Focus</h3>
-        <p>Built for B2B distributors, contractors, and hardware retailers looking for consistent bulk supply and competitive trade pricing.</p>
-      </div>
-      <div class="about-card">
-        <h3>Reliable Fulfillment</h3>
-        <p>Structured ocean freight and warehousing workflows ensure steady inventory replenishment and on-time delivery for your projects.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Products Section -->
-  <div class="products-bg">
-    <section id="products">
-      <h2 class="section-title">Core Product Categories</h2>
-      <p class="section-subtitle">Explore our primary lines of industrial fittings, valves, and safety hardware.</p>
-      <div class="product-grid">
-        <div class="product-card">
-          <span class="tag">Category 01</span>
-          <h3>Copper Fittings</h3>
-          <p>Precision-formed wrought and cast copper fittings for potable water and hydronic systems.</p>
-          <ul>
-            <li>Elbows &amp; Tees</li>
-            <li>Couplings &amp; Reducers</li>
-            <li>Press &amp; Sweat Adapters</li>
-          </ul>
-        </div>
-        <div class="product-card">
-          <span class="tag">Category 02</span>
-          <h3>Brass Fittings &amp; Valves</h3>
-          <p>Durable lead-free brass components designed for plumbing, pneumatic, and utility lines.</p>
-          <ul>
-            <li>Threaded Nipples &amp; Bushings</li>
-            <li>Ball &amp; Check Valves</li>
-            <li>Flare &amp; Compression Fittings</li>
-          </ul>
-        </div>
-        <div class="product-card">
-          <span class="tag">Category 03</span>
-          <h3>HVAC Components</h3>
-          <p>Refrigeration-grade piping accessories engineered for commercial and residential climate systems.</p>
-          <ul>
-            <li>Line Set Accessories</li>
-            <li>Flanged Connectors</li>
-            <li>High-Pressure Unions</li>
-          </ul>
-        </div>
-        <div class="product-card">
-          <span class="tag">Category 04</span>
-          <h3>Fire Protection Hardware</h3>
-          <p>Dependable couplings and piping hardware suited for fire sprinkler and suppression assemblies.</p>
-          <ul>
-            <li>Grooved Couplings</li>
-            <li>Sprinkler Heads &amp; Accessories</li>
-            <li>Flanged Assemblies</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+  <div class="hero-visual">
+    <img src="assets/img/scene/us-copper-press-6c7724.jpg" alt="Plumbing installation with FITTINGX products">
   </div>
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <h2 class="section-title">Contact Us</h2>
-    <p class="section-subtitle">Reach out for wholesale catalogs, bulk quotes, or partnership inquiries.</p>
-    <div class="contact-box">
-      <div class="contact-item">
-        <h4>Company</h4>
-        <p>FITTINGX<br />HK BAIFU TRADING LIMITED</p>
-      </div>
-      <div class="contact-item">
-        <h4>Email Inquiries</h4>
-        <p><a href="mailto:jack@usafittingx.com">jack@usafittingx.com</a></p>
-      </div>
-      <div class="contact-item">
-        <h4>Phone / WhatsApp</h4>
-        <p>+1 (852) 9362 2786</p>
-      </div>
+</div></section>
+<section class="stats"><div class="container stats-inner"><div class="stat"><strong>10</strong><span data-en="Main Categories" data-zh="大类产品">Main Categories</span></div><div class="stat"><strong>22</strong><span data-en="Subcategories" data-zh="细分类别">Subcategories</span></div><div class="stat"><strong>511</strong><span data-en="Products" data-zh="产品型号">Products</span></div><div class="stat"><strong>11</strong><span data-en="Sizes · 1/4&quot; to 4&quot;" data-zh="种规格 · 1/4&quot; 至 4&quot;">Sizes · 1/4&quot; to 4&quot;</span></div></div></section>
+<section class="section"><div class="container">
+  <div class="section-head"><div>
+    <div class="kicker" data-en="Product Lines" data-zh="产品线">Product Lines</div>
+    <h2 data-en="10 Core Product Categories" data-zh="十大核心产品类别">10 Core Product Categories</h2>
+    <p data-en="Potable water, drain-waste-vent (DWV), gas and piping support systems — one catalog for every connection." data-zh="覆盖给水、排水、燃气及管道安装支撑系统，一站式满足各类连接需求。">Potable water, drain-waste-vent (DWV), gas and piping support systems — one catalog for every connection.</p>
+  </div><a class="link-more" href="categories.html" data-en="All categories →" data-zh="查看全部分类 →">All categories →</a></div>
+  <div class="cat-grid"><a class="cat-card" href="category/plastic-fittings.html">
+  <div class="thumb"><img src="assets/img/scene/us-pvc-cpvc-5c7419.jpg" alt="Plastic Fittings" loading="lazy"><span class="num">01</span></div>
+  <div class="cat-body">
+    <h3 data-en="Plastic Fittings" data-zh="塑料管件">Plastic Fittings</h3>
+    <p class="zh" data-en="塑料管件" data-zh="Plastic Fittings">塑料管件</p>
+    <p class="subs">ABS DWV Fitting · CPVC Fitting CTS and Sch80 · PVC DWV Fitting · Plastic and Brass Tubular</p>
+    <div class="count" data-en="129 products · 4 subcategories" data-zh="129 个产品 · 4 个子类">129 products · 4 subcategories</div>
+  </div>
+</a><a class="cat-card" href="category/copper-fittings.html">
+  <div class="thumb"><img src="assets/img/scene/us-copper-press-6c7724.jpg" alt="Copper Fittings" loading="lazy"><span class="num">02</span></div>
+  <div class="cat-body">
+    <h3 data-en="Copper Fittings" data-zh="铜管件">Copper Fittings</h3>
+    <p class="zh" data-en="铜管件" data-zh="Copper Fittings">铜管件</p>
+    <p class="subs">Copper and Brass DWV Fitting · Press Copper Fitting · Solder Copper Fitting</p>
+    <div class="count" data-en="91 products · 3 subcategories" data-zh="91 个产品 · 3 个子类">91 products · 3 subcategories</div>
+  </div>
+</a><a class="cat-card" href="category/valves.html">
+  <div class="thumb"><img src="assets/img/scene/us-water-heater-fittings-358ba4.jpg" alt="Valves" loading="lazy"><span class="num">03</span></div>
+  <div class="cat-body">
+    <h3 data-en="Valves" data-zh="阀门">Valves</h3>
+    <p class="zh" data-en="阀门" data-zh="Valves">阀门</p>
+    <p class="subs">Angle Stop · Irrigation Valve Hose Bibb and Fitting · Valve and Hose Bibb</p>
+    <div class="count" data-en="82 products · 3 subcategories" data-zh="82 个产品 · 3 个子类">82 products · 3 subcategories</div>
+  </div>
+</a><a class="cat-card" href="category/brass-fittings.html">
+  <div class="thumb"><img src="assets/img/scene/us-brass-threaded-9dfc8e.jpg" alt="Brass Fittings" loading="lazy"><span class="num">04</span></div>
+  <div class="cat-body">
+    <h3 data-en="Brass Fittings" data-zh="黄铜管件">Brass Fittings</h3>
+    <p class="zh" data-en="黄铜管件" data-zh="Brass Fittings">黄铜管件</p>
+    <p class="subs">Forge Brass Fitting · NH Transition Flex Coupling · Quick Connect Push Fitting</p>
+    <div class="count" data-en="55 products · 3 subcategories" data-zh="55 个产品 · 3 个子类">55 products · 3 subcategories</div>
+  </div>
+</a><a class="cat-card" href="category/pex-fittings.html">
+  <div class="thumb"><img src="assets/img/scene/us-pex-expansion-bf3e0b.jpg" alt="PEX Fittings" loading="lazy"><span class="num">05</span></div>
+  <div class="cat-body">
+    <h3 data-en="PEX Fittings" data-zh="PEX 管件">PEX Fittings</h3>
+    <p class="zh" data-en="PEX 管件" data-zh="PEX Fittings">PEX 管件</p>
+    <p class="subs">Pex A Expansion Pipe and Fitting · Pex B Crimp Fitting</p>
+    <div class="count" data-en="32 products · 2 subcategories" data-zh="32 个产品 · 2 个子类">32 products · 2 subcategories</div>
+  </div>
+</a><a class="cat-card" href="category/pipe-supports.html">
+  <div class="thumb"><img src="assets/img/scene/us-plumbing-inspection-4d57e4.jpg" alt="Pipe Supports" loading="lazy"><span class="num">06</span></div>
+  <div class="cat-body">
+    <h3 data-en="Pipe Supports" data-zh="管道支架及配件">Pipe Supports</h3>
+    <p class="zh" data-en="管道支架及配件" data-zh="Pipe Supports">管道支架及配件</p>
+    <p class="subs">Pipe Support and Accessory</p>
+    <div class="count" data-en="32 products · 1 subcategories" data-zh="32 个产品 · 1 个子类">32 products · 1 subcategories</div>
+  </div>
+</a><a class="cat-card" href="category/cast-iron.html">
+  <div class="thumb"><img src="assets/img/scene/us-cast-iron-hubless-32c810.jpg" alt="Cast Iron" loading="lazy"><span class="num">07</span></div>
+  <div class="cat-body">
+    <h3 data-en="Cast Iron" data-zh="铸铁管件">Cast Iron</h3>
+    <p class="zh" data-en="铸铁管件" data-zh="Cast Iron">铸铁管件</p>
+    <p class="subs">No-Hub Cast Iron Fitting</p>
+    <div class="count" data-en="30 products · 1 subcategories" data-zh="30 个产品 · 1 个子类">30 products · 1 subcategories</div>
+  </div>
+</a><a class="cat-card" href="category/flexible-lines.html">
+  <div class="thumb"><img src="assets/img/scene/us-water-heater-fittings-358ba4.jpg" alt="Flexible Lines" loading="lazy"><span class="num">08</span></div>
+  <div class="cat-body">
+    <h3 data-en="Flexible Lines" data-zh="柔性连接管">Flexible Lines</h3>
+    <p class="zh" data-en="柔性连接管" data-zh="Flexible Lines">柔性连接管</p>
+    <p class="subs">Gas Connector · Supply Line and Water Heater Flex</p>
+    <div class="count" data-en="25 products · 2 subcategories" data-zh="25 个产品 · 2 个子类">25 products · 2 subcategories</div>
+  </div>
+</a><a class="cat-card" href="category/steel-fittings.html">
+  <div class="thumb"><img src="assets/img/scene/us-hydronic-boiler-6abd52.jpg" alt="Steel Fittings" loading="lazy"><span class="num">09</span></div>
+  <div class="cat-body">
+    <h3 data-en="Steel Fittings" data-zh="钢管件">Steel Fittings</h3>
+    <p class="zh" data-en="钢管件" data-zh="Steel Fittings">钢管件</p>
+    <p class="subs">Gas Press Carbon Steel Fitting · SteelFlow</p>
+    <div class="count" data-en="21 products · 2 subcategories" data-zh="21 个产品 · 2 个子类">21 products · 2 subcategories</div>
+  </div>
+</a><a class="cat-card" href="category/drains-and-accessories.html">
+  <div class="thumb"><img src="assets/img/scene/us-cast-iron-hubless-32c810.jpg" alt="Drains and Accessories" loading="lazy"><span class="num">10</span></div>
+  <div class="cat-body">
+    <h3 data-en="Drains and Accessories" data-zh="地漏及排水附件">Drains and Accessories</h3>
+    <p class="zh" data-en="地漏及排水附件" data-zh="Drains and Accessories">地漏及排水附件</p>
+    <p class="subs">Drain Floor Sink and Grate</p>
+    <div class="count" data-en="14 products · 1 subcategories" data-zh="14 个产品 · 1 个子类">14 products · 1 subcategories</div>
+  </div>
+</a></div>
+</div></section>
+<section class="section soft"><div class="container">
+  <div class="section-head"><div>
+    <div class="kicker" data-en="In the Field" data-zh="应用场景">In the Field</div>
+    <h2 data-en="Built for Real Job Sites" data-zh="为真实施工场景而造">Built for Real Job Sites</h2>
+    <p data-en="From residential repair to commercial DWV and gas press installations across the U.S. market." data-zh="从住宅维修到商业排水、燃气压接安装，服务美国市场各类工程。">From residential repair to commercial DWV and gas press installations across the U.S. market.</p>
+  </div></div>
+  <div class="scene-grid"><div class="scene-card"><img src="assets/img/scene/us-brass-threaded-9dfc8e.jpg" alt="Brass Threaded Fittings" loading="lazy"><div class="cap" data-en="Brass Threaded Fittings" data-zh="黄铜螺纹管件">Brass Threaded Fittings</div></div><div class="scene-card"><img src="assets/img/scene/us-cast-iron-hubless-32c810.jpg" alt="No-Hub Cast Iron DWV" loading="lazy"><div class="cap" data-en="No-Hub Cast Iron DWV" data-zh="No-Hub 铸铁排水管件">No-Hub Cast Iron DWV</div></div><div class="scene-card"><img src="assets/img/scene/us-copper-press-6c7724.jpg" alt="Copper Press Connections" loading="lazy"><div class="cap" data-en="Copper Press Connections" data-zh="铜管压接安装">Copper Press Connections</div></div><div class="scene-card"><img src="assets/img/scene/us-copper-solder-c67c76.jpg" alt="Solder Copper Fittings" loading="lazy"><div class="cap" data-en="Solder Copper Fittings" data-zh="铜管焊接管件">Solder Copper Fittings</div></div><div class="scene-card"><img src="assets/img/scene/us-hydronic-boiler-6abd52.jpg" alt="Hydronic Heating &amp; Boiler" loading="lazy"><div class="cap" data-en="Hydronic Heating &amp; Boiler" data-zh="水暖锅炉系统">Hydronic Heating &amp; Boiler</div></div><div class="scene-card"><img src="assets/img/scene/us-pex-expansion-bf3e0b.jpg" alt="PEX Expansion Systems" loading="lazy"><div class="cap" data-en="PEX Expansion Systems" data-zh="PEX 扩张管系统">PEX Expansion Systems</div></div><div class="scene-card"><img src="assets/img/scene/us-plumbing-inspection-4d57e4.jpg" alt="Plumbing Inspection" loading="lazy"><div class="cap" data-en="Plumbing Inspection" data-zh="管道安装验收">Plumbing Inspection</div></div><div class="scene-card"><img src="assets/img/scene/us-push-fit-06c81a.jpg" alt="Push-Fit Quick Connect" loading="lazy"><div class="cap" data-en="Push-Fit Quick Connect" data-zh="快速推接安装">Push-Fit Quick Connect</div></div><div class="scene-card"><img src="assets/img/scene/us-pvc-cpvc-5c7419.jpg" alt="PVC &amp; CPVC DWV" loading="lazy"><div class="cap" data-en="PVC &amp; CPVC DWV" data-zh="PVC / CPVC 排水管件">PVC &amp; CPVC DWV</div></div><div class="scene-card"><img src="assets/img/scene/us-water-heater-fittings-358ba4.jpg" alt="Water Heater Fittings" loading="lazy"><div class="cap" data-en="Water Heater Fittings" data-zh="热水器连接配件">Water Heater Fittings</div></div></div>
+</div></section>
+<section class="section"><div class="container">
+  <div class="section-head"><div>
+    <div class="kicker" data-en="Specifications" data-zh="规格覆盖">Specifications</div>
+    <h2 data-en="11 Inch-Based Sizes: 1/4&quot; to 4&quot;" data-zh="11 种英制管径：1/4&quot; 至 4&quot;">11 Inch-Based Sizes: 1/4" to 4"</h2>
+    <p data-en="Product coverage by nominal size across the full 511-item catalog." data-zh="全目录 511 个型号按公称尺寸的覆盖分布。">Product coverage by nominal size across the full 511-item catalog.</p>
+  </div><a class="link-more" href="catalog.html" data-en="Filter by size →" data-zh="按规格筛选 →">Filter by size →</a></div>
+  <div class="size-bars"><div class="size-row"><b>1/4&quot;</b><div class="bar-track"><div class="bar-fill" style="width:52.4%"></div></div><span>185 products</span></div><div class="size-row"><b>3/8&quot;</b><div class="bar-track"><div class="bar-fill" style="width:52.4%"></div></div><span>185 products</span></div><div class="size-row"><b>1/2&quot;</b><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><span>353 products</span></div><div class="size-row"><b>5/8&quot;</b><div class="bar-track"><div class="bar-fill" style="width:29.2%"></div></div><span>103 products</span></div><div class="size-row"><b>3/4&quot;</b><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><span>353 products</span></div><div class="size-row"><b>1&quot;</b><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div><span>353 products</span></div><div class="size-row"><b>1-1/4&quot;</b><div class="bar-track"><div class="bar-fill" style="width:40.5%"></div></div><span>143 products</span></div><div class="size-row"><b>1-1/2&quot;</b><div class="bar-track"><div class="bar-fill" style="width:85.3%"></div></div><span>301 products</span></div><div class="size-row"><b>2&quot;</b><div class="bar-track"><div class="bar-fill" style="width:85.3%"></div></div><span>301 products</span></div><div class="size-row"><b>3&quot;</b><div class="bar-track"><div class="bar-fill" style="width:44.8%"></div></div><span>158 products</span></div><div class="size-row"><b>4&quot;</b><div class="bar-track"><div class="bar-fill" style="width:44.8%"></div></div><span>158 products</span></div></div>
+</div></section>
+<section class="section soft"><div class="container">
+  <div class="section-head"><div>
+    <div class="kicker" data-en="Capabilities" data-zh="能力与服务">Capabilities</div>
+    <h2 data-en="Connections, Applications &amp; Sourcing" data-zh="连接方式、应用领域与采购网络">Connections, Applications &amp; Sourcing</h2>
+  </div></div>
+  <div class="feature-grid">
+    <div class="feature"><div class="icon">⌁</div><h3 data-en="Connection Technologies" data-zh="多种连接方式">Connection Technologies</h3><p data-en="Soldering, press, crimp, expansion, push-fit, no-hub clamping and threaded options." data-zh="支持焊接、压接、卡压、扩张、快插、No-Hub 卡箍及螺纹等多种连接方式。">Soldering, press, crimp, expansion, push-fit, no-hub clamping and threaded options.</p></div>
+    <div class="feature"><div class="icon">◈</div><h3 data-en="Application Systems" data-zh="系统应用">Application Systems</h3><p data-en="Potable water supply, drain-waste-vent (DWV), gas distribution and pipe support / installation accessories." data-zh="覆盖生活给水、排水（DWV）、燃气输送及管道支撑安装辅材。">Potable water supply, drain-waste-vent (DWV), gas distribution and pipe support / installation accessories.</p></div>
+    <div class="feature"><div class="icon">✦</div><h3 data-en="Multi-Region Sourcing" data-zh="多地货源组织">Multi-Region Sourcing</h3><p data-en="Sourcing coordinated across Mainland China, Taiwan, China, Vietnam, Thailand and India for the U.S. market." data-zh="货源组织覆盖中国大陆、中国台湾、越南、泰国与印度，服务美国市场。">Sourcing coordinated across Mainland China, Taiwan, China, Vietnam, Thailand and India for the U.S. market.</p></div>
+  </div>
+</div></section>
+<section class="section"><div class="container">
+  <div class="cta">
+    <div>
+      <h2 data-en="Looking for a specific FITTINGX item?" data-zh="正在找某一款 FITTINGX 型号？">Looking for a specific FITTINGX item?</h2>
+      <p data-en="Search by Item #, product name or nominal size — or contact our team directly." data-zh="可按 Item #、产品名称或公称规格检索，也可直接联系我们。">Search by Item #, product name or nominal size — or contact our team directly.</p>
     </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2026 FITTINGX-HK BAIFU TRADING LIMITED. All rights reserved.</p>
-  </footer>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="catalog.html" data-en="Search Catalog" data-zh="检索产品目录">Search Catalog</a>
+      <a class="btn btn-ghost" href="mailto:jikang@baifu.asia">jikang@baifu.asia</a>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer" id="contact"><div class="container">
+  <div class="footer-grid">
+    <div>
+      <img src="assets/img/logo.png" alt="FITTINGX">
+      <p data-en="FITTINGX is the dedicated plumbing fittings brand of HK BAIFU TRADING LIMITED, supplying the U.S. market with pipes, fittings, valves and drainage hardware." data-zh="FITTINGX 是香港百福贸易有限公司旗下的水暖管件品牌，面向美国市场供应管道、管件、阀门及排水配件。">FITTINGX is the dedicated plumbing fittings brand of HK BAIFU TRADING LIMITED, supplying the U.S. market with pipes, fittings, valves and drainage hardware.</p>
+    </div>
+    <div>
+      <h4 data-en="Explore" data-zh="快速导航">Explore</h4>
+      <ul>
+        <li><a href="index.html" data-en="Home" data-zh="首页">Home</a></li>
+        <li><a href="categories.html" data-en="Product Categories" data-zh="产品分类">Product Categories</a></li>
+        <li><a href="catalog.html" data-en="Full Catalog (511)" data-zh="全部产品（511）">Full Catalog (511)</a></li>
+        <li><a href="about.html" data-en="About FITTINGX" data-zh="关于 FITTINGX">About FITTINGX</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-en="Contact" data-zh="联系方式">Contact</h4>
+      <ul>
+        <li>HK BAIFU TRADING LIMITED</li>
+        <li data-en="Sai Wan, Hong Kong, China" data-zh="中国香港西湾">Sai Wan, Hong Kong, China</li>
+        <li><a href="mailto:jikang@baifu.asia">jikang@baifu.asia</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-en="Sourcing Network" data-zh="采购网络">Sourcing Network</h4>
+      <ul>
+        <li data-en="Mainland China" data-zh="中国大陆">Mainland China</li>
+        <li data-en="Taiwan, China" data-zh="中国台湾">Taiwan, China</li>
+        <li data-en="Vietnam · Thailand · India" data-zh="越南 · 泰国 · 印度">Vietnam · Thailand · India</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 HK BAIFU TRADING LIMITED · FITTINGX</span>
+    <span data-en="Where Every Connection Counts" data-zh="每一次连接，都算数">Where Every Connection Counts</span>
+  </div>
+</div></footer>
+<script src="assets/js/app.js"></script>
 
 </body>
 </html>
